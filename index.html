@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教師回覆小幫手 Gemini 技能｜親師溝通專業回覆</title>
+  <meta name="description" content="把「教師回覆小幫手 Pro版」做成 Gemini 技能（SKILL.md），用自己 Gemini 帳號的免費額度產出專業親師回覆，完整支援 12 種情境、5 種語氣、3 種長度、LINE 截圖辨識與 4 鍵微調。" />
+  <meta property="og:title" content="教師回覆小幫手 Gemini 技能｜親師溝通專業回覆" />
+  <meta property="og:description" content="下載技能檔、上傳到 Gemini，用自己帳號的免費額度產出專業家長回覆，不受網站每天 3 次限制。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cagoooo.github.io/message-skill/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:image" content="https://cagoooo.github.io/message-skill/og.png?v=6d8d07c8fc" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="教師回覆小幫手 Gemini 技能｜親師溝通專業回覆" />
+  <meta name="twitter:description" content="把教師回覆小幫手裝進你的 Gemini，免費不限次產出同理心與專業兼具的家長回覆。" />
+  <meta name="twitter:image" content="https://cagoooo.github.io/message-skill/og.png?v=6d8d07c8fc" />
+  <meta name="theme-color" content="#6b4ed4" />
+  <link rel="icon" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <img src="./icon.png" alt="" width="38" height="38" />
+      <span>教師回覆小幫手<em>Gemini Skill</em></span>
+    </a>
+    <nav class="topnav" aria-label="頁面導覽">
+      <a href="#install">三步驟安裝</a>
+      <a href="#use">怎麼用</a>
+      <a href="#builder">指令組裝器</a>
+      <a href="#nopower">免安裝替代法</a>
+      <a href="#faq">常見問題</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">親師溝通 · 同理回應 · 免費不限次</p>
+          <h1>網站每天 3 次用完了？<br /><span class="accent-text">把「教師回覆小幫手」裝進你的 Gemini</span></h1>
+          <p class="lead">
+            下載這個技能檔，上傳到你的 Gemini 帳號，就能獲得<strong>和原網站一模一樣的產出流程與專業效果</strong>。用的是<strong>你自己 Gemini 的免費額度</strong>，不受原網站每天 3 次的限制，也不用擔心消耗共用的 API 額度。
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="./message-skill.zip" download>⬇️ 下載技能檔（.zip）</a>
+            <a class="btn btn-ghost" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">✨ 前往 Gemini 安裝技能</a>
+          </div>
+          <p class="note">
+            Gemini 技能功能目前開放給 18 歲以上的<strong>個人 Google 帳號</strong>（例如 @gmail.com），學校帳號 Google 表示之後才會陸續開放。如果目前帳號還沒有技能選單也沒關係，<a href="#nopower">往下看一鍵複製替代方法</a>。
+          </p>
+        </div>
+        <ul class="hero-points">
+          <li>
+            <span>🎯</span>
+            <div>
+              <strong>完整還原 12 情境 × 5 語氣 × 3 長度</strong>
+              <small>孩童受傷、嚴重衝突、不理性訊息等 12 種現場情境，堅持現場老師本人視角與署名規則</small>
+            </div>
+          </li>
+          <li>
+            <span>📷</span>
+            <div>
+              <strong>支援 LINE 截圖＋4 鍵一鍵微調</strong>
+              <small>直接丟截圖就能看懂對話；產出後可一鍵「再溫和一點／再正式一點／縮短／加更多細節」</small>
+            </div>
+          </li>
+          <li>
+            <span>🔒</span>
+            <div>
+              <strong>家長訊息不經過我們伺服器</strong>
+              <small>回覆在你的 Gemini 完成；下方指令組裝器也在你的瀏覽器本地檢查個資、零 API 消耗</small>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section id="install" class="section section-alt">
+      <div class="wrap">
+        <p class="eyebrow">Three Steps</p>
+        <h2>三步驟把技能裝進 Gemini</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-no">1</span>
+            <h3>下載技能壓縮檔</h3>
+            <p>按下按鈕下載 <code>message-skill.zip</code>，<strong>不需要解壓縮</strong>，直接保留整個 <code>.zip</code> 檔即可。</p>
+            <a class="btn btn-primary btn-sm" href="./message-skill.zip" download>⬇️ 下載 message-skill.zip</a>
+          </li>
+          <li>
+            <span class="step-no">2</span>
+            <h3>上傳到 Gemini Skills</h3>
+            <p>用<strong>電腦瀏覽器</strong>打開 Gemini 網頁版 → 左側欄點 <b>Customize（自訂）</b>（找不到先點 <b>More</b>）→ 上方點 <b>Skills（技能）</b> → <b>Create（建立）</b> → <b>Upload（上傳）</b> → 選剛剛下載的 <code>.zip</code> → <b>Upload</b> → <b>Create</b>。</p>
+            <a class="btn btn-ghost btn-sm" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">✨ 前往 Gemini 網頁版</a>
+          </li>
+          <li>
+            <span class="step-no">3</span>
+            <h3>貼上家長訊息就能用</h3>
+            <p>在 Gemini 對話框輸入 <code>/</code>（新版介面為 <code>@</code>）選擇 <code>teacher-parent-reply-pro</code>，接著貼上家長訊息或直接上傳 LINE 對話截圖即可。技能啟用時，直接說「幫我回這個家長」也會自動啟動！</p>
+          </li>
+        </ol>
+        <p class="note">
+          💡 手機版 Gemini App 目前不能上傳新技能，但只要在電腦版上傳完成，之後用手機開 Gemini 也能直接呼叫使用。按鈕名稱依 Google 官方介面整理，若改版請以畫面文字為準。
+        </p>
+      </div>
+    </section>
+
+    <!-- Use -->
+    <section id="use" class="section">
+      <div class="wrap">
+        <p class="eyebrow">How to Ask</p>
+        <h2>裝好後怎麼跟 Gemini 說？</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>📷 直接丟 LINE 截圖</h3>
+            <p class="say">（上傳對話截圖）這是家長剛傳來的，情境是缺交作業，幫我寫標準長度、親切一點</p>
+            <p>不用重打字，技能會直接讀懂截圖脈絡與情緒，產出可以直接複製的回覆。</p>
+          </article>
+          <article class="card">
+            <h3>🌪 面對不理性訊息降溫</h3>
+            <p class="say">情境：回應不理性訊息，完整版、正式語氣。家長說孩子在班上被針對，語氣很衝……</p>
+            <p>協助先接住焦慮、拉回客觀事實、不卑不亢守住老師專業界線。</p>
+          </article>
+          <article class="card">
+            <h3>🏫 記住班級與老師署名</h3>
+            <p class="say">我是石門國小五年級導師林老師，之後這串對話結尾都幫我署「林老師 敬上」</p>
+            <p>只要在對話開頭講一次，後續整串回覆都會自動帶入年級口吻與你的署名，絕不出現「AI 助手」。</p>
+          </article>
+          <article class="card">
+            <h3>🪄 一鍵微調原稿</h3>
+            <p class="say">1（或說「再溫和一點」／「縮短到 60 字內」）</p>
+            <p>每次回覆都會附上 4 個快速調整編號，直接在原稿上微調，不浪費時間重頭講。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Builder -->
+    <section id="builder" class="section section-alt">
+      <div class="wrap">
+        <p class="eyebrow">Free Prompt Builder &amp; PII Guard</p>
+        <h2>免額度・親師回覆指令組裝器（含個資檢查）</h2>
+        <p class="lead-sm">
+          習慣原網站的下拉選單與語氣滑桿嗎？在這裡勾選設定、貼上家長訊息，<strong>全部在你的瀏覽器本地完成、不送出任何資料也不消耗 API 額度</strong>；還會自動偵測身分證、手機、Email 個資，一鍵遮蔽後複製到 Gemini 立刻產出！
+        </p>
+
+        <div class="builder">
+          <form class="builder-form" id="builderForm">
+            <div class="field">
+              <span>① 選擇親師溝通情境（12 種）</span>
+              <div class="chips" id="scenarioChips" role="group" aria-label="親師溝通情境"></div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <span>② 回覆長度</span>
+                <div class="chips" id="lengthChips" role="group" aria-label="回覆長度">
+                  <button type="button" class="chip" data-length="short">簡短（≤60字）</button>
+                  <button type="button" class="chip" data-length="standard">標準（120–250字）</button>
+                  <button type="button" class="chip" data-length="detailed">完整（300–500字）</button>
+                </div>
+              </div>
+              <div class="field">
+                <span>③ 語氣風格：<strong id="toneLabel" class="tone-badge">平衡</strong></span>
+                <div class="tone-slider-wrap">
+                  <input type="range" id="toneRange" min="0" max="4" step="1" value="2" aria-label="語氣風格" />
+                  <div class="tone-scale">
+                    <span>極正式</span>
+                    <span>正式</span>
+                    <span>平衡</span>
+                    <span>親切</span>
+                    <span>非常親切</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <details class="adv-box">
+              <summary>⚙️ 進階補充資訊（選填：學校、老師署名、年級、備註）</summary>
+              <div class="adv-grid">
+                <label class="field">
+                  <span>學校名稱</span>
+                  <input type="text" id="schoolInput" maxlength="100" placeholder="例：桃園市石門國小" />
+                </label>
+                <label class="field">
+                  <span>老師姓名（用於結尾署名）</span>
+                  <input type="text" id="teacherInput" maxlength="50" placeholder="例：王小明老師（留空則不署名）" />
+                </label>
+                <label class="field">
+                  <span>學生年級</span>
+                  <select id="gradeSelect">
+                    <option value="">不指定</option>
+                    <option>幼兒園</option>
+                    <option>國小一年級</option>
+                    <option>國小二年級</option>
+                    <option>國小三年級</option>
+                    <option>國小四年級</option>
+                    <option>國小五年級</option>
+                    <option>國小六年級</option>
+                    <option>國中一年級</option>
+                    <option>國中二年級</option>
+                    <option>國中三年級</option>
+                    <option>高中一年級</option>
+                    <option>高中二年級</option>
+                    <option>高中三年級</option>
+                  </select>
+                </label>
+                <label class="field adv-full">
+                  <span>其他備註（事件背景或特別提醒）</span>
+                  <textarea id="notesInput" rows="2" maxlength="500" placeholder="例：孩子平時容易緊張，希望能先肯定他的努力"></textarea>
+                </label>
+              </div>
+              <div class="adv-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="saveDefaultsBtn">💾 記住我的常用設定</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="clearDefaultsBtn">🗑 清除已存設定</button>
+                <span class="status-inline" id="defaultsStatus" role="status"></span>
+              </div>
+            </details>
+
+            <label class="field">
+              <span>④ 貼上家長訊息或簡述狀況（若只傳截圖給 Gemini 可留空）</span>
+              <textarea id="messageInput" rows="5" placeholder="在此貼上家長的 LINE 訊息，或簡要描述發生的狀況……"></textarea>
+            </label>
+
+            <div class="pii-alert" id="piiAlert" hidden role="alert">
+              <div class="pii-alert-head">
+                <strong>🛡️ 偵測到敏感個資，建議遮蔽後再貼到 AI</strong>
+                <button type="button" class="btn btn-warn btn-sm" id="maskPiiBtn">一鍵自動遮蔽</button>
+              </div>
+              <p id="piiDetail"></p>
+            </div>
+          </form>
+
+          <div class="preview-panel">
+            <div class="preview-head">
+              <strong>組裝完成的提問預覽</strong>
+              <span class="preview-hint">可直接貼到 Gemini</span>
+            </div>
+            <pre class="prompt-preview" id="promptPreview"></pre>
+            <div class="preview-actions">
+              <button type="button" class="btn btn-primary btn-block" id="copyShortPromptBtn">📋 複製提問（已安裝技能用）</button>
+              <button type="button" class="btn btn-teal btn-block" id="copyFullPromptBtn">📋 複製完整指令（免裝技能直接貼）</button>
+              <a class="btn btn-ghost btn-block" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">✨ 打開 Gemini 貼上送出</a>
+            </div>
+            <p class="status" id="builderStatus" role="status">調整左側選項，右側會即時更新提問文字。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- No skills yet -->
+    <section id="nopower" class="section">
+      <div class="wrap">
+        <p class="eyebrow">No Skills Menu Yet?</p>
+        <h2>學校帳號還沒有「技能」選單？用複製貼上照樣滿血！</h2>
+        <p class="lead-sm">
+          學校教育版 Google 帳號或未滿 18 歲的帳號，目前在 Gemini 左側可能還看不到 Skills 選項。沒關係！你可以直接把整份技能說明（含 12 種情境、5 級語氣、3 種長度與個資署名規則）一鍵複製，貼到新開的 Gemini 對話第一則，效果和安裝技能一模一樣（每開新對話貼一次即可）。
+        </p>
+        <div class="cta">
+          <button type="button" class="btn btn-primary" id="copySkillBtn">📋 一鍵複製整份技能說明</button>
+          <a class="btn btn-ghost" href="./SKILL.md" target="_blank" rel="noopener noreferrer">📄 檢視 SKILL.md 原文</a>
+          <a class="btn btn-ghost" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">✨ 前往 Gemini</a>
+        </div>
+        <p class="status" id="copyStatus" role="status"></p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="wrap">
+        <p class="eyebrow">Questions</p>
+        <h2>常見問題</h2>
+        <details>
+          <summary>這個技能和工具要付錢嗎？</summary>
+          <p>完全免費！技能壓縮檔與指令組裝器都免費提供老師下載使用。產生回覆時消耗的是你自己登入 Gemini 帳號的免費額度，不消耗原網站的共用 API Key 額度。</p>
+        </details>
+        <details>
+          <summary>上傳時出現「Please upload a SKILL.md file」怎麼辦？</summary>
+          <p>請直接上傳從本頁下載的 <code>message-skill.zip</code>，<strong>不要先解壓縮再重新壓縮</strong>。Gemini 規定 <code>SKILL.md</code> 必須位在壓縮檔的最上層，重新壓縮時如果多包了一層資料夾就會被退件。</p>
+        </details>
+        <details>
+          <summary>和原本的「教師回覆小幫手 Pro版」網站有什麼不同？</summary>
+          <p>核心提示詞、12 種情境、3 種長度、5 種語氣、LINE 截圖辨識、4 鍵微調與署名規則完全一致！原網站介面單純點選即用，但受限於共用 API 額度每人每天最多 3 次；裝成 Gemini 技能後就沒有 3 次限制，還能持續多輪追問微調，兩個可以搭配使用。</p>
+        </details>
+        <details>
+          <summary>我把家長訊息或截圖丟給 Gemini，學生個資安全嗎？</summary>
+          <p>家長訊息不會經過阿凱老師的伺服器，而是直接由你的帳號傳給 Google Gemini。仍強烈建議老師在貼上訊息或截圖前，先遮蓋學生全名、身分證字號、電話與住址（也可以先用上面的指令組裝器「一鍵自動遮蔽」再貼上）。</p>
+        </details>
+        <details>
+          <summary>學校帳號找不到 Gemini 的 Customize / Skills 怎麼辦？</summary>
+          <p>Google 目前先開放 18 歲以上的個人 Google 帳號（@gmail.com）使用 Skills。你可以改用個人 Gmail 登入 Gemini 安裝，或在學校帳號裡使用本頁的「免額度指令組裝器 → 複製完整指令」或「一鍵複製整份技能說明」，效果完全相同。</p>
+        </details>
+        <details>
+          <summary>可以分享給同校或跨校的老師嗎？</summary>
+          <p>非常歡迎！直接把這個網頁網址分享到教師群組即可，每位老師自己下載安裝到自己的 Gemini，大家就能長久穩定免費使用。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="./icon.png" alt="" width="48" height="48" />
+        <div>
+          <strong>教師回覆小幫手 Gemini 技能</strong>
+          <span>親師溝通專業回覆，用自己的 Gemini 免費額度</span>
+        </div>
+      </div>
+      <ul class="footer-points">
+        <li>
+          <span class="fp-icon">🔒</span>
+          <div><strong>訊息不經過我們</strong><small>個資檢查全在瀏覽器本地完成</small></div>
+        </li>
+        <li>
+          <span class="fp-icon">🤖</span>
+          <div><strong>由 Gemini 協助草擬</strong><small>送出給家長前請老師再確認一次</small></div>
+        </li>
+        <li>
+          <span class="fp-icon">💬</span>
+          <div><strong>原網站仍可使用</strong><small>每人每天 3 次，含歷史紀錄</small></div>
+        </li>
+      </ul>
+      <nav class="footer-links" aria-label="頁尾快速連結">
+        <a class="footer-link" href="https://cagoooo.github.io/Message/" target="_blank" rel="noopener noreferrer">💬 教師回覆小幫手原網站</a>
+        <a class="footer-link" href="./message-skill.zip" download>⬇️ 下載技能檔</a>
+        <a class="footer-link" href="#builder">🧰 指令組裝器</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <p class="site-credit">
+        Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by
+        <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" class="site-credit__author">阿凱老師</a>
+        <span class="footer-school"><span class="footer-dot" aria-hidden="true">・</span>桃園市龍潭區石門國民小學</span>
+      </p>
+      <p class="version-tag">v1.0.0</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
