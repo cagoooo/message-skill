@@ -285,4 +285,29 @@ copySkillBtn.addEventListener('click', async () => {
     : '⚠️ 瀏覽器不允許自動複製，請按「檢視 SKILL.md 原文」手動全選複製。';
 });
 
+const GEMINI_SKILLS_URL = 'https://gemini.google.com/customize/skills';
+const downloadToast = $<HTMLDivElement>('downloadToast');
+let toastTimer: number | undefined;
+
+function showDownloadToast() {
+  downloadToast.innerHTML =
+    '<strong>✅ 已開始下載 <code>message-skill.zip</code>，並開啟 Gemini 技能頁！</strong>' +
+    '<span>在新分頁點 <b>Create（建立）→ Upload（上傳）</b> 選剛下載的 .zip。沒看到新分頁？請點 <a href="' +
+    GEMINI_SKILLS_URL +
+    '" target="_blank" rel="noopener noreferrer">前往 Gemini 技能頁 ↗</a></span>';
+  downloadToast.hidden = false;
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    downloadToast.hidden = true;
+  }, 9500);
+}
+
+// 下載技能檔的同一次點擊同步開新分頁直達 Gemini 技能安裝頁（不可放 setTimeout/await 後，避免被彈窗封鎖）
+document.querySelectorAll<HTMLAnchorElement>('a[data-skill-download]').forEach(link => {
+  link.addEventListener('click', () => {
+    window.open(GEMINI_SKILLS_URL, '_blank', 'noopener,noreferrer');
+    showDownloadToast();
+  });
+});
+
 syncUI();

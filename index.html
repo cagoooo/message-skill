@@ -50,8 +50,8 @@
             下載這個技能檔，上傳到你的 Gemini 帳號，就能獲得<strong>和原網站一模一樣的產出流程與專業效果</strong>。用的是<strong>你自己 Gemini 的免費額度</strong>，不受原網站每天 3 次的限制，也不用擔心消耗共用的 API 額度。
           </p>
           <div class="cta">
-            <a class="btn btn-primary" href="./message-skill.zip" download>⬇️ 下載技能檔（.zip）</a>
-            <a class="btn btn-ghost" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">✨ 前往 Gemini 安裝技能</a>
+            <a class="btn btn-primary" href="./message-skill.zip" download="message-skill.zip" data-skill-download>⬇️ 下載技能檔並開啟 Gemini 技能頁</a>
+            <a class="btn btn-ghost" href="https://gemini.google.com/customize/skills" target="_blank" rel="noopener noreferrer">✨ 前往 Gemini 技能頁</a>
           </div>
           <p class="note">
             Gemini 技能功能目前開放給 18 歲以上的<strong>個人 Google 帳號</strong>（例如 @gmail.com），學校帳號 Google 表示之後才會陸續開放。如果目前帳號還沒有技能選單也沒關係，<a href="#nopower">往下看一鍵複製替代方法</a>。
@@ -93,13 +93,13 @@
             <span class="step-no">1</span>
             <h3>下載技能壓縮檔</h3>
             <p>按下按鈕下載 <code>message-skill.zip</code>，<strong>不需要解壓縮</strong>，直接保留整個 <code>.zip</code> 檔即可。</p>
-            <a class="btn btn-primary btn-sm" href="./message-skill.zip" download>⬇️ 下載 message-skill.zip</a>
+            <a class="btn btn-primary btn-sm" href="./message-skill.zip" download="message-skill.zip" data-skill-download>⬇️ 下載並開啟技能頁</a>
           </li>
           <li>
             <span class="step-no">2</span>
             <h3>上傳到 Gemini Skills</h3>
-            <p>用<strong>電腦瀏覽器</strong>打開 Gemini 網頁版 → 左側欄點 <b>Customize（自訂）</b>（找不到先點 <b>More</b>）→ 上方點 <b>Skills（技能）</b> → <b>Create（建立）</b> → <b>Upload（上傳）</b> → 選剛剛下載的 <code>.zip</code> → <b>Upload</b> → <b>Create</b>。</p>
-            <a class="btn btn-ghost btn-sm" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">✨ 前往 Gemini 網頁版</a>
+            <p>剛才已為你自動開啟 <b>Gemini 技能頁（Customize → Skills）</b>（若被瀏覽器擋住可點下方按鈕）。在右上角或上方點 <b>Create（建立）</b> → <b>Upload（上傳）</b> → 選剛剛下載的 <code>message-skill.zip</code> → <b>Upload</b> → <b>Create</b>。</p>
+            <a class="btn btn-ghost btn-sm" href="https://gemini.google.com/customize/skills" target="_blank" rel="noopener noreferrer">✨ 前往 Gemini 技能頁</a>
           </li>
           <li>
             <span class="step-no">3</span>
@@ -331,7 +331,8 @@
       </ul>
       <nav class="footer-links" aria-label="頁尾快速連結">
         <a class="footer-link" href="https://cagoooo.github.io/Message/" target="_blank" rel="noopener noreferrer">💬 教師回覆小幫手原網站</a>
-        <a class="footer-link" href="./message-skill.zip" download>⬇️ 下載技能檔</a>
+        <a class="footer-link" href="./message-skill.zip" download="message-skill.zip" data-skill-download>⬇️ 下載技能檔</a>
+        <a class="footer-link" href="https://gemini.google.com/customize/skills" target="_blank" rel="noopener noreferrer">✨ Gemini 技能頁</a>
         <a class="footer-link" href="#builder">🧰 指令組裝器</a>
       </nav>
     </div>
@@ -341,9 +342,11 @@
         <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" class="site-credit__author">阿凱老師</a>
         <span class="footer-school"><span class="footer-dot" aria-hidden="true">・</span>桃園市龍潭區石門國民小學</span>
       </p>
-      <p class="version-tag">v1.0.0</p>
+      <p class="version-tag">v1.0.1</p>
     </div>
   </footer>
+
+  <div class="toast" id="downloadToast" role="status" aria-live="polite" hidden></div>
 
   <script type="module" src="./src/main.ts"></script>
 </body>
