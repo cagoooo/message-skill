@@ -5,6 +5,14 @@ import refTone from '../skill/references/tone-and-length.md?raw';
 import refPrivacy from '../skill/references/privacy-and-signoff.md?raw';
 import {detectPII, maskPII, redactPIIInText} from './pii';
 
+export const GEMINI_SKILL_PREFIX = 'https://gemini.google.com/customize/skills/';
+export const GEMINI_SKILL_SHARE_URL =
+  'https://gemini.google.com/customize/skills/d/1Oervgz90YsvHy4nuzpU2fdTIiMcVkmxD?usp=sharing';
+
+export function safeSkillUrl(url: string): string {
+  return url.startsWith(GEMINI_SKILL_PREFIX) ? url : GEMINI_SKILL_SHARE_URL;
+}
+
 type LengthKey = 'short' | 'standard' | 'detailed';
 
 interface Scenario {
@@ -66,12 +74,14 @@ const saveDefaultsBtn = $<HTMLButtonElement>('saveDefaultsBtn');
 const clearDefaultsBtn = $<HTMLButtonElement>('clearDefaultsBtn');
 const copyShortPromptBtn = $<HTMLButtonElement>('copyShortPromptBtn');
 const copyFullPromptBtn = $<HTMLButtonElement>('copyFullPromptBtn');
-const copySkillBtn = $<HTMLButtonElement>('copySkillBtn');
 const copyStatus = $<HTMLParagraphElement>('copyStatus');
+const fallbackCopyStatus = $<HTMLParagraphElement>('fallbackCopyStatus');
+const shareToast = $<HTMLDivElement>('shareToast');
 
 let selectedScenario = SCENARIOS[0];
 let selectedLength: LengthKey = 'standard';
 let selectedTone = 2;
+let toastTimer: number | undefined;
 
 // 建立 12 個情境按鈕
 SCENARIOS.forEach(s => {
@@ -172,6 +182,20 @@ function buildStandaloneFullPrompt(): string {
   ].join('\n');
 }
 
+function buildFullSkillText(): string {
+  const body = skillText.replace(/^---[\s\S]*?---\s*/, '');
+  return (
+    '請在這次對話中扮演下面這個技能，完全照它的規則協助我撰寫親師溝通回覆。看完後只回覆「準備好了，請貼上家長訊息或上傳 LINE 對話截圖」。\n\n' +
+    body +
+    '\n\n---\n# 參考檔 references/scenarios.md\n' +
+    refScenarios +
+    '\n\n---\n# 參考檔 references/tone-and-length.md\n' +
+    refTone +
+    '\n\n---\n# 參考檔 references/privacy-and-signoff.md\n' +
+    refPrivacy
+  );
+}
+
 async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
@@ -191,6 +215,15 @@ async function copyText(text: string): Promise<boolean> {
       return false;
     }
   }
+}
+
+function showToast(title: string, bodyHtml: string, durationMs = 8500) {
+  shareToast.innerHTML = `<strong>${title}</strong><span>${bodyHtml}</span>`;
+  shareToast.hidden = false;
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    shareToast.hidden = true;
+  }, durationMs);
 }
 
 scenarioChips.addEventListener('click', e => {
@@ -267,46 +300,65 @@ copyShortPromptBtn.addEventListener('click', async () => {
 copyFullPromptBtn.addEventListener('click', async () => {
   const ok = await copyText(buildStandaloneFullPrompt());
   builderStatus.textContent = ok
-    ? '✅ 已複製完整指令！不用安裝技能，直接開 Gemini 貼上送出就能產出專業回覆。'
+    ? '✅ 已複製完整指令！不用加入技能，直接開 Gemini 貼上送出就能產出專業回覆。'
     : '⚠️ 無法自動複製，請手動選取上方預覽文字。';
 });
 
-copySkillBtn.addEventListener('click', async () => {
-  const body = skillText.replace(/^---[\s\S]*?---\s*/, '');
-  const full =
-    '請在這次對話中扮演下面這個技能，完全照它的規則協助我撰寫親師溝通回覆。看完後只回覆「準備好了，請貼上家長訊息或上傳 LINE 對話截圖」。\n\n' +
-    body +
-    '\n\n---\n# 參考檔 references/scenarios.md\n' + refScenarios +
-    '\n\n---\n# 參考檔 references/tone-and-length.md\n' + refTone +
-    '\n\n---\n# 參考檔 references/privacy-and-signoff.md\n' + refPrivacy;
-  const ok = await copyText(full);
-  copyStatus.textContent = ok
-    ? '✅ 已複製整份技能說明！打開 Gemini 貼上送出，接著貼家長訊息或截圖就能開始。'
-    : '⚠️ 瀏覽器不允許自動複製，請按「檢視 SKILL.md 原文」手動全選複製。';
+// 一鍵複製整份技能規則（同時支援 #nopower 與折疊備案按鈕）
+document.querySelectorAll<HTMLButtonElement>('[data-copy-skill-full]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const ok = await copyText(buildFullSkillText());
+    const msg = ok
+      ? '✅ 已複製整份技能說明！打開 Gemini 貼上送出，接著貼家長訊息或截圖就能開始。'
+      : '⚠️ 瀏覽器不允許自動複製，請按「檢視 SKILL.md 原始檔」手動全選複製。';
+    if (btn.id === 'copySkillBtn') {
+      copyStatus.textContent = msg;
+    } else if (fallbackCopyStatus) {
+      fallbackCopyStatus.textContent = msg;
+    }
+    if (ok) {
+      showToast('✅ 已複製整份技能規則', '可直接貼到 Gemini 手動建立自訂技能，或貼在新對話第一則立即使用。', 6500);
+    }
+  });
 });
 
-const GEMINI_SKILLS_URL = 'https://gemini.google.com/customize/skills';
-const downloadToast = $<HTMLDivElement>('downloadToast');
-let toastTimer: number | undefined;
-
-function showDownloadToast() {
-  downloadToast.innerHTML =
-    '<strong>✅ 已開始下載 <code>message-skill.zip</code>，並開啟 Gemini 技能頁！</strong>' +
-    '<span>在新分頁點 <b>Create（建立）→ Upload（上傳）</b> 選剛下載的 .zip。沒看到新分頁？請點 <a href="' +
-    GEMINI_SKILLS_URL +
-    '" target="_blank" rel="noopener noreferrer">前往 Gemini 技能頁 ↗</a></span>';
-  downloadToast.hidden = false;
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => {
-    downloadToast.hidden = true;
-  }, 9500);
-}
-
-// 下載技能檔的同一次點擊同步開新分頁直達 Gemini 技能安裝頁（不可放 setTimeout/await 後，避免被彈窗封鎖）
-document.querySelectorAll<HTMLAnchorElement>('a[data-skill-download]').forEach(link => {
+// 鎖定所有分享超連結並提供非阻斷操作提示（原生 <a> 直跳，絕不呼叫 window.open）
+const verifiedShareUrl = safeSkillUrl(GEMINI_SKILL_SHARE_URL);
+document.querySelectorAll<HTMLAnchorElement>('a[data-skill-share]').forEach(link => {
+  link.href = verifiedShareUrl;
   link.addEventListener('click', () => {
-    window.open(GEMINI_SKILLS_URL, '_blank', 'noopener,noreferrer');
-    showDownloadToast();
+    showToast(
+      '🚀 已開啟 Gemini 技能分享頁！',
+      '① 先確認右上角是你要用的 Google 帳號 → ② 按「加入／複製到我的技能」→ ③ 開新對話（先別開 Canvas）打 <code>@</code> 就能呼叫！',
+      9500,
+    );
+  });
+});
+
+// 複製分享超連結按鈕（方便切換 Google 帳號或轉傳教師群組）
+document.querySelectorAll<HTMLButtonElement>('[data-copy-skill-link]').forEach(btn => {
+  const originalLabel = btn.textContent ?? '📋 複製分享連結';
+  let resetTimer: number | undefined;
+  btn.addEventListener('click', async () => {
+    const ok = await copyText(verifiedShareUrl);
+    if (ok) {
+      btn.textContent = '✅ 已複製連結';
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        btn.textContent = originalLabel;
+      }, 2500);
+      showToast(
+        '✅ 已複製 Gemini 技能分享連結！',
+        '可直接貼到個人 Gmail 分頁開啟，或轉傳到教師 LINE 群組，大家點一下就能免下載加入。',
+        6500,
+      );
+    } else {
+      showToast(
+        '⚠️ 無法自動複製連結',
+        `請直接點選「🚀 一鍵加入 Gemini 技能」，或右鍵複製 <a href="${verifiedShareUrl}" target="_blank" rel="noopener noreferrer">官方分享超連結</a>。`,
+        7500,
+      );
+    }
   });
 });
 

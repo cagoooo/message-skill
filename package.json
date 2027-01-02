@@ -1,11 +1,12 @@
 {
   "name": "message-skill",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "zip": "node scripts/zip-skill.mjs",
     "dev": "npm run zip && vite",
+    "test": "node --test tests/*.test.mjs",
     "build": "npm run zip && tsc --noEmit && vite build",
     "preview": "vite preview"
   },

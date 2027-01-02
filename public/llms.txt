@@ -1,22 +1,24 @@
-# 教師回覆小幫手 Gemini 技能包｜把親師溝通回覆流程裝進 Gemini
+# 教師回覆小幫手 Gemini 技能｜一鍵加入親師溝通專業回覆
 
-> 免費把親師溝通與家長訊息回覆流程（SKILL.md）裝進自己的 Gemini 帳號：支援 12 種親師情境、語氣與長度微調，提醒去識別化不貼學生個資，不限站內次數自由練習。
+> 免費透過 Gemini 官方分享超連結，10 秒把親師溝通與家長訊息回覆技能加入自己的 Gemini 帳號：免下載、免上傳、免申請金鑰，支援 12 種親師情境、語氣與長度微調、LINE 截圖辨識，提醒去識別化不貼學生個資，不限站內次數自由使用。
 
 ## 網址與資源
-- 官方網站：https://cagoooo.github.io/message-skill/
+- 一鍵加入 Gemini 技能（免下載免上傳）：https://gemini.google.com/customize/skills/d/1Oervgz90YsvHy4nuzpU2fdTIiMcVkmxD?usp=sharing
+- 官方說明與指令組裝網站：https://cagoooo.github.io/message-skill/
+- 原版網頁工具（#89）：https://cagoooo.github.io/Message/
 - [阿凱專區 #149 工具介紹](https://cagoooo.github.io/Akai/tool/149/)
 - [完整教學長文](https://cagoooo.github.io/Akai/blog/message-gemini-skill-149-parent-reply/)
 - [阿凱老師教育科技創新專區](https://cagoooo.github.io/Akai/)
 
 ## 核心功能
-- 下載 SKILL.md 技能包，把阿凱老師親師回覆原則裝進自己的 Gemini
-- 涵蓋 12 種常見親師溝通情境與同理語氣結構
-- 提醒先遮蔽學生姓名與電話，產出草稿由老師把關再送出
+- 一鍵官方分享超連結加入 Gemini 技能，免下載 ZIP、免手動上傳，手機平板電腦皆可 10 秒完成
+- 涵蓋 12 種常見親師溝通情境、3 種長度、5 種語氣、LINE 截圖辨識與 4 鍵微調
+- 附免額度指令組裝器與本地個資檢查，提醒先遮蔽學生姓名與電話，產出草稿由老師把關再送出
 
 ## 常見問題（FAQ）
-- **Q：這套教師回覆小幫手 Gemini 技能包跟 #89 網頁版有什麼不同？**
-  A：#89 網頁版開箱即用、享有每日免費次數；#149 則是把同一套親師溝通規範做成 Gemini 技能包（SKILL.md），讓老師直接裝在自己的 Gemini 帳號裡長期客製化使用。
-- **Q：安裝技能包免費嗎？需要付費版 Gemini 才能用嗎？**
-  A：技能包檔案完全免費開放下載；實際在 Gemini 使用時的額度與可用功能依 Google 官方帳號方案為準。
+- **Q：這套教師回覆小幫手 Gemini 技能跟 #89 網頁版有什麼不同？**
+  A：#89 網頁版開箱即用、享有每日免費次數；#149 則是把同一套親師溝通規範做成 Gemini 技能，老師點一下官方分享超連結就能直接加入自己的 Gemini 帳號長期客製化使用，免下載也免手動上傳。
+- **Q：加入 Gemini 技能免費嗎？需要付費版 Gemini 才能用嗎？**
+  A：完全免費！透過官方分享連結即可 10 秒加入自己的 Gemini 帳號，免下載、免上傳也免申請金鑰；實際在 Gemini 使用時的額度與可用功能依 Google 官方帳號方案為準。
 - **Q：用 Gemini 幫寫家長訊息草稿時，個資要注意什麼？**
   A：請務必先將學生真實姓名、座號、電話與家庭隱私替換成代號再貼上，AI 草稿僅供參考，寄出前一定要改成自己的話。
